@@ -11,7 +11,7 @@ export const content = {
   ],
   founderName: 'בתאל גרין',
   founderImage: base + 'images/batel-portrait-nov19.jpg', // Portrait supplied by the owner.
-  videoUrl: base + 'video/tatzugat-hanefesh-2026.mp4',
+  videoUrl: base + 'video/tatzugat-hanefesh-2026-final-logo-20261211.mp4',
   videoPoster: base + 'images/film-poster.jpg',
   contactEmail: 'batel@batelgreen.co.il',
   contactWhatsApp: '972555565655', // International number, digits only.
