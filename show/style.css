@@ -117,7 +117,37 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   filter: drop-shadow(0 0 17px #51c8ff77);
   animation: year-wave 6.5s linear infinite;
 }
-.playing:not(.year-lit) .year { animation: opening-wave 2s linear; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.year-lit) .year {
+    --start: translate(calc(21.86vw - 50%), calc(47svh - 50%)) scale(1.16);
+    transform: var(--start);
+  }
+  .playing:not(.year-lit) .year {
+    --dim-start: calc(var(--intro) + .64s);
+    --dim-duration: 2s;
+    animation: opening-wave 2s linear,
+      switch-year var(--dim-duration) steps(1, end) var(--dim-start) both,
+      dim-year var(--dim-duration) ease-in-out var(--dim-start) forwards,
+      relight-year 2.4s ease-in-out calc(var(--dim-start) + var(--dim-duration) + 2s) forwards;
+  }
+  @media (max-width: 760px) {
+    .hero:not(.year-lit) .year {
+      --start: translate(calc(41vw - 50%), calc(110px + 50%)) scale(1.16);
+    }
+  }
+}
+@keyframes dim-year {
+  from { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+@keyframes relight-year {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes switch-year {
+  from { transform: var(--start); }
+  to { transform: translate(0, 0) scale(1); }
+}
 @keyframes opening-wave {
   from { background-position: 100% center; }
   to { background-position: 0% center; }
