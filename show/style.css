@@ -1,30 +1,33 @@
+@import "https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap";
 * { box-sizing: border-box; }
-body { margin: 0; background: #081b2c; color: #edf7ff; font-family: Arial, sans-serif; }
+body { margin: 0; background: #1f0719; color: #fffdf9; font-family: Arial, sans-serif; }
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-height: max(680px, 100svh);
-  background: #0d2a44 url("fabric.webp") center / cover no-repeat;
+  background: url("fabric.webp") center / cover no-repeat,
+    linear-gradient(115deg, #67354f, #804660 32%, #38152d 76%);
+  background-blend-mode: luminosity;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding: 5vw 7vw;
+  padding: max(106px, 5vw) 7vw;
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(270deg, #0513239c, #05132340 51%, transparent 74%);
+  background: linear-gradient(270deg, #1f07199c, #1f071940 51%, transparent 74%);
 }
 .copy { z-index: 2; max-width: 585px; }
-.announcement { margin: 0; padding-bottom: .75em; border-bottom: 1px solid #b5d5e9; color: #a7e6ff; font-weight: 700; font-size: clamp(20px,2.2vw,34px); }
+.announcement { margin: 0; padding-bottom: .75em; border-bottom: 1px solid #d7b7c9; color: #ebbacd; font-weight: 700; font-size: clamp(28px,3.08vw,47.6px); line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em; letter-spacing: -.026em; }
 .credit { font-size: clamp(18px,1.6vw,24px); margin: 0 0 2.4em; }
 .lead { font-size: clamp(23px,2.2vw,36px); font-weight: 700; margin: 0 0 .35em; }
 .detail { font-size: clamp(18px,1.65vw,26px); line-height: 1.65; max-width: 520px; margin: 0; }
-.year { position: absolute; z-index: 2; left: 5.5%; top: 8%; font-size: clamp(124px,16.5vw,270px); line-height: .95; letter-spacing: -.065em; font-weight: 700; color: #d9f3ff; text-shadow: 0 0 38px #5eb6eb68; }
+.year { position: absolute; z-index: 2; left: 5.5%; top: 8%; font-size: clamp(124px,16.5vw,270px); line-height: .95; letter-spacing: -.065em; font-weight: 700; color: #efdee4; text-shadow: 0 0 38px #c6558468; }
 .stage { position: absolute; z-index: 1; left: 0; top: 32%; bottom: 0; width: 57%; overflow: hidden; }
 /* The straight runway fades into the fabric at its far end. */
 .runway {
@@ -32,13 +35,13 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   position: absolute;
   inset: 0;
   mask-image: linear-gradient(to top, #000 24%, #000a 56%, transparent 87%);
-  background: url("seams.svg") center / 100% 100% no-repeat;
+  background: url("seams.svg?v=006") center / 100% 100% no-repeat;
 }
 .runway::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #9bd7ff48, #8cd0ff22 60%, transparent);
+  background: linear-gradient(0deg, #efdee448, #ebbacd22 60%, transparent);
   clip-path: polygon(15% 100%, 46% 20%, 50% 20%, 81% 100%);
 }
 .walker {
@@ -49,7 +52,7 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   aspect-ratio: 1;
   transform: translateX(-50%);
   opacity: 0;
-  filter: drop-shadow(0 0 12px #b3e7ff70);
+  filter: drop-shadow(0 0 12px #f9ebf270);
 }
 .walker::before, .walker::after {
   content: "";
@@ -69,17 +72,25 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   content: "";
   position: absolute;
   inset: 0;
-  background: #051323;
+  background: #1f0719;
   opacity: 0;
   pointer-events: none;
 }
-.playing { --beat: 6.4s; --intro: 4s; --last: 7.296s; --total: 38.112s; }
+.playing {
+  --speed: 1.26;
+  --first-light: 1.5s;
+  --beat: calc(6.4s / var(--speed));
+  /* Each pose starts with 10% darkness. */
+  --intro: calc(var(--first-light) - var(--beat) * .1);
+  --last: calc(7.296s / var(--speed));
+  --total: calc(38.112s / var(--speed));
+}
 .playing::after, .playing .runway {
   animation: stage-lights var(--total) var(--intro);
 }
 .playing::after { --normal: 0; --dark: .92; --lit: .12; }
 .playing .runway { --normal: 1; --dark: 0; --lit: 1; }
-/* Darkness to 34112 ms, then 4 seconds to restore. 4 x 6400 ms, then 7296 ms. The final fade runs from 30720 to 32512 ms. */
+/* Lighting and silhouettes share the same speed multiplier. */
 @keyframes stage-lights {
   0.000000%, 1.679261%, 15.785055%, 18.471872%, 32.577666%, 35.264484%, 49.370277%, 52.057095%, 66.162888%, 68.849706%, 85.306465% { opacity: var(--dark); }
   89.504618% { opacity: var(--dark); animation-timing-function: ease-in-out; }
@@ -110,11 +121,11 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
 }
 .playing .year, .year-lit .year {
   color: transparent;
-  background: linear-gradient(90deg, #d9f3ff 34%, #54bafa 43%, #fff 49% 51%, #54bafa 57%, #d9f3ff 66%) 100% center / 300% 100%;
+  background: linear-gradient(90deg, #efdee4 34%, #c65584 43%, #fff 49% 51%, #c65584 57%, #efdee4 66%) 100% center / 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   text-shadow: none;
-  filter: drop-shadow(0 0 17px #51c8ff77);
+  filter: drop-shadow(0 0 17px #efabc077);
   animation: year-wave 6.5s linear infinite;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -123,12 +134,12 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
     transform: var(--start);
   }
   .playing:not(.year-lit) .year {
-    --dim-start: calc(var(--intro) + .64s);
-    --dim-duration: 2s;
-    animation: opening-wave 2s linear,
+    --dim-start: var(--first-light);
+    --dim-duration: calc(2s / var(--speed));
+    animation: opening-wave var(--first-light) linear,
       switch-year var(--dim-duration) steps(1, end) var(--dim-start) both,
       dim-year var(--dim-duration) ease-in-out var(--dim-start) forwards,
-      relight-year 2.4s ease-in-out calc(var(--dim-start) + var(--dim-duration) + 2s) forwards;
+      relight-year calc(2.4s / var(--speed)) ease-in-out calc(var(--dim-start) + 2 * var(--dim-duration)) forwards;
   }
   @media (max-width: 760px) {
     .hero:not(.year-lit) .year {
@@ -157,7 +168,7 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   30.7692%, 100% { background-position: 0% center; }
 }
 @media (max-width: 760px) {
-  .hero { display: block; min-height: 0; padding: 34px 24px 390px; background-position: 32% 50%; }
+  .hero { display: block; min-height: 0; padding: 24px 24px 390px; background-position: 32% 50%; }
   .copy { position: relative; }
   h1 br { display: none; }
   h1 { font-size: clamp(43px, 9vw, 67px); }
@@ -165,11 +176,11 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   .year { top: auto; bottom: 260px; left: 7%; font-size: clamp(100px, 26vw, 155px); }
   .walker-5 { --depth: 70%; --size: min(13%, 52px); }
   .stage { top: auto; bottom: 0; left: 0; width: 100%; height: 290px; }
-  .hero::before { background: linear-gradient(180deg,#06182be0, #06182ba0 44%, transparent 70%); }
+  .hero::before { background: linear-gradient(180deg,#270c24e0, #270c24a0 44%, transparent 70%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .playing .walker, .playing::after, .playing .runway { animation: none; }
-  .playing .year, .year-lit .year { animation: none; color: #d9f3ff; }
+  .playing .year, .year-lit .year { animation: none; color: #efdee4; }
 }
 
 /* Keep the stage dark even before the sprite decodes. */
@@ -187,14 +198,36 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
     mask-image: linear-gradient(to right, black 34%, transparent 52%);
   }
   .hero:not(.year-lit) .shade {
-    background: linear-gradient(to right, transparent 34%, #051323eb 52%);
+    background: linear-gradient(to right, transparent 34%, #1f0719eb 52%);
   }
   @media (max-width: 760px) {
     .hero:not(.year-lit) .shade {
-      background: linear-gradient(to top, transparent 240px, #051323eb 390px);
+      background: linear-gradient(to top, transparent 240px, #1f0719eb 390px);
     }
     .hero:not(.year-lit)::after {
       mask-image: linear-gradient(to top, black 240px, transparent 390px);
     }
   }
 }
+
+.brand {
+  position: absolute;
+  z-index: 2;
+  top: clamp(22px, 4svh, 42px);
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font: 700 27px/1.1 Heebo, Arial, sans-serif;
+}
+.brand-mark { font-size: 47px; font-weight: 400; }
+.brand small { display: block; margin-top: 9px; font-size: 10px; font-weight: 400; letter-spacing: 2px; }
+@media (max-width: 760px) {
+  .brand { position: relative; inset: auto; font-size: 22px; gap: 7px; margin-bottom: 24px; }
+  .brand-mark { font-size: 34px; }
+  .brand small { margin-top: 6px; font-size: 8px; letter-spacing: 1px; }
+  .announcement { font-size: clamp(22px, 7vw, 28px); }
+}
+
+.announcement span { white-space: nowrap; }
