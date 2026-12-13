@@ -1,0 +1,170 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #081b2c; color: #edf7ff; font-family: Arial, sans-serif; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(680px, 100svh);
+  background: #0d2a44 url("fabric.webp") center / cover no-repeat;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 5vw 7vw;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(270deg, #0513239c, #05132340 51%, transparent 74%);
+}
+.copy { z-index: 2; max-width: 585px; }
+.announcement { margin: 0; padding-bottom: .75em; border-bottom: 1px solid #b5d5e9; color: #a7e6ff; font-weight: 700; font-size: clamp(20px,2.2vw,34px); }
+h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em; letter-spacing: -.026em; }
+.credit { font-size: clamp(18px,1.6vw,24px); margin: 0 0 2.4em; }
+.lead { font-size: clamp(23px,2.2vw,36px); font-weight: 700; margin: 0 0 .35em; }
+.detail { font-size: clamp(18px,1.65vw,26px); line-height: 1.65; max-width: 520px; margin: 0; }
+.year { position: absolute; z-index: 2; left: 5.5%; top: 8%; font-size: clamp(124px,16.5vw,270px); line-height: .95; letter-spacing: -.065em; font-weight: 700; color: #d9f3ff; text-shadow: 0 0 38px #5eb6eb68; }
+.stage { position: absolute; z-index: 1; left: 0; top: 32%; bottom: 0; width: 57%; overflow: hidden; }
+/* The straight runway fades into the fabric at its far end. */
+.runway {
+  clip-path: inset(0 0 23px);
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to top, #000 24%, #000a 56%, transparent 87%);
+  background: url("seams.svg") center / 100% 100% no-repeat;
+}
+.runway::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #9bd7ff48, #8cd0ff22 60%, transparent);
+  clip-path: polygon(15% 100%, 46% 20%, 50% 20%, 81% 100%);
+}
+.walker {
+  position: absolute;
+  left: var(--position);
+  bottom: var(--depth);
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  opacity: 0;
+  filter: drop-shadow(0 0 12px #b3e7ff70);
+}
+.walker::before, .walker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("steps-rear.webp") var(--pose) / 200% 200% no-repeat;
+}
+.walker::before { clip-path: inset(var(--neck, 21%) 0 0); }
+.walker::after {
+  clip-path: inset(0 0 calc(99% - var(--neck, 21%)));
+  transform-origin: var(--head-center, 53%) var(--neck, 21%);
+}
+.walker::after { transform: rotate(var(--glance, 4deg)) scaleX(.97); }
+.walker-3 { --glance: 7deg; }
+.walker-4 { --glance: -7deg; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #051323;
+  opacity: 0;
+  pointer-events: none;
+}
+.playing { --beat: 6.4s; --intro: 4s; --last: 7.296s; --total: 38.112s; }
+.playing::after, .playing .runway {
+  animation: stage-lights var(--total) var(--intro);
+}
+.playing::after { --normal: 0; --dark: .92; --lit: .12; }
+.playing .runway { --normal: 1; --dark: 0; --lit: 1; }
+/* Darkness to 34112 ms, then 4 seconds to restore. 4 x 6400 ms, then 7296 ms. The final fade runs from 30720 to 32512 ms. */
+@keyframes stage-lights {
+  0.000000%, 1.679261%, 15.785055%, 18.471872%, 32.577666%, 35.264484%, 49.370277%, 52.057095%, 66.162888%, 68.849706%, 85.306465% { opacity: var(--dark); }
+  89.504618% { opacity: var(--dark); animation-timing-function: ease-in-out; }
+  8.060453%, 13.434089%, 24.853064%, 30.226700%, 41.645676%, 47.019311%, 58.438287%, 63.811923%, 75.230898%, 80.604534% { opacity: var(--lit); }
+  100% { opacity: var(--normal); }
+}
+.walker-5 { --position: 48%; --depth: 76%; --size: min(13%, 15svh); --pose: left top; --glance: 2deg; --step: 4; }
+.playing .walker.walker-5 { animation-name: last-silhouette; animation-duration: var(--last); }
+@keyframes last-silhouette {
+  0%, 8.771930% { opacity: 0; mask-position: center top; }
+  42.105263%, 70.175439% { opacity: 1; mask-position: center bottom; }
+  94.736842%, 100% { opacity: 0; mask-position: center bottom; }
+}
+.walker-1 { --position: 48%; --depth: 5%; --size: 42%; --pose: left top; --step: 0; }
+.walker-2 { --position: 48%; --depth: 22%; --size: 33%; --pose: right top; --head-center: 48%; --glance: -4deg; --step: 1; }
+.walker-3 { --position: 48%; --depth: 39%; --size: 25%; --pose: left bottom; --step: 2; }
+.walker-4 { --position: 48%; --depth: 55%; --size: 17%; --pose: right bottom; --head-center: 51%; --glance: -4deg; --step: 3; }
+.playing .walker {
+  mask-image: linear-gradient(to bottom, transparent 33.33%, black 66.66%);
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  animation: silhouette-light var(--beat) ease-in-out calc(var(--intro) + var(--step) * var(--beat)) both;
+}
+@keyframes silhouette-light {
+  0%,10% { opacity: 0; mask-position: center top; }
+  48%,80% { opacity: 1; mask-position: center bottom; }
+  94%,100% { opacity: 0; mask-position: center bottom; }
+}
+.playing .year, .year-lit .year {
+  color: transparent;
+  background: linear-gradient(90deg, #d9f3ff 34%, #54bafa 43%, #fff 49% 51%, #54bafa 57%, #d9f3ff 66%) 100% center / 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 17px #51c8ff77);
+  animation: year-wave 6.5s linear infinite;
+}
+.playing:not(.year-lit) .year { animation: opening-wave 2s linear; }
+@keyframes opening-wave {
+  from { background-position: 100% center; }
+  to { background-position: 0% center; }
+}
+@keyframes year-wave {
+  0% { background-position: 100% center; }
+  30.7692%, 100% { background-position: 0% center; }
+}
+@media (max-width: 760px) {
+  .hero { display: block; min-height: 0; padding: 34px 24px 390px; background-position: 32% 50%; }
+  .copy { position: relative; }
+  h1 br { display: none; }
+  h1 { font-size: clamp(43px, 9vw, 67px); }
+  .credit { margin-bottom: 1.5em; }
+  .year { top: auto; bottom: 260px; left: 7%; font-size: clamp(100px, 26vw, 155px); }
+  .walker-5 { --depth: 70%; --size: min(13%, 52px); }
+  .stage { top: auto; bottom: 0; left: 0; width: 100%; height: 290px; }
+  .hero::before { background: linear-gradient(180deg,#06182be0, #06182ba0 44%, transparent 70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing .walker, .playing::after, .playing .runway { animation: none; }
+  .playing .year, .year-lit .year { animation: none; color: #d9f3ff; }
+}
+
+/* Keep the stage dark even before the sprite decodes. */
+@media (prefers-reduced-motion: no-preference) {
+  .shade { position: absolute; inset: 0; pointer-events: none; }
+  .playing .shade { animation: restore-light var(--total) var(--intro); }
+  @keyframes restore-light {
+    0.000000%,85.306465% { opacity: 1; }
+    89.504618% { opacity: 1; animation-timing-function: ease-in-out; }
+    100% { opacity: 0; }
+  }
+  .hero:not(.year-lit) .runway { opacity: 0; }
+  .hero:not(.year-lit)::after {
+    opacity: .92;
+    mask-image: linear-gradient(to right, black 34%, transparent 52%);
+  }
+  .hero:not(.year-lit) .shade {
+    background: linear-gradient(to right, transparent 34%, #051323eb 52%);
+  }
+  @media (max-width: 760px) {
+    .hero:not(.year-lit) .shade {
+      background: linear-gradient(to top, transparent 240px, #051323eb 390px);
+    }
+    .hero:not(.year-lit)::after {
+      mask-image: linear-gradient(to top, black 240px, transparent 390px);
+    }
+  }
+}
