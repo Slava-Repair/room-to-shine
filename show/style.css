@@ -255,3 +255,42 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
   .detail { font-size: 15px; line-height: 1.3; }
   .lead { font-size: 18px; }
 }
+
+.runway { container-type: size; }
+.runway-message {
+  position: absolute;
+  right: 52%;
+  /* The runway edges converge 85.16% above the base. At 45deg the
+     perspective distance equals the distance to that vanishing point. */
+  --near-edge: max(6cqh, 29px);
+  bottom: var(--near-edge);
+  width: max-content;
+  transform-origin: right center;
+  transform: translateY(50%) perspective(calc(85.16cqh - var(--near-edge))) rotateX(45deg) rotateZ(90deg) scaleX(.64);
+  white-space: pre;
+  mask-image: linear-gradient(to left, black 28%, #0009 58%, transparent 100%);
+  font: 500 min(86cqh, 58cqw)/1 Heebo, Arial, sans-serif;
+  color: #ffdeea;
+  text-shadow: 0 1px 1px #38152d;
+  opacity: .46;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.year-lit) .runway-message { visibility: hidden; }
+  .runway-message span { opacity: 0; }
+  .year-lit .runway-message span {
+    animation: reveal-letter .52s ease-out calc(var(--order) * .16s) forwards;
+  }
+}
+@keyframes reveal-letter {
+  to { opacity: 1; }
+}
+.spoken-message {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .runway-message { opacity: .4; }
+}
