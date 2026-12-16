@@ -22,10 +22,18 @@ motion.addEventListener('change', () => {
   if (motion.matches) hero.classList.remove('playing', 'year-lit');
 });
 
-const poses = new Image();
-poses.src = 'steps-rear.webp';
-poses.decode().then(() => {
-  if (!motion.matches) hero.classList.add('playing');
-}).catch(() => {
-  if (!motion.matches) hero.classList.add('year-lit');
-});
+function startShow() {
+  const poses = new Image();
+  poses.src = 'steps-rear.webp';
+  poses.decode().then(() => {
+    if (!motion.matches) hero.classList.add('playing');
+  }).catch(() => {
+    if (!motion.matches) hero.classList.add('year-lit');
+  });
+}
+
+if (window.frameElement?.dataset.holdIntro) {
+  window.addEventListener('batel-intro-complete', startShow, { once: true });
+} else {
+  startShow();
+}

@@ -1,0 +1,47 @@
+.batel-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #1f0719;
+  transition: opacity .45s ease-in-out;
+}
+.batel-intro video {
+  display: block;
+  width: min(100%, 960px, 155dvh);
+  background: #ded5c1;
+}
+.batel-intro button {
+  position: absolute;
+  inset-inline-end: max(18px, env(safe-area-inset-left));
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  background: #1f0719;
+  color: #fff;
+  border: 1px solid #fff8;
+  border-radius: 5px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+.batel-intro.is-closing { opacity: 0; pointer-events: none; }
+.batel-intro video { grid-area: 1 / 1; background: #000; }
+.batel-intro.is-playing { background: #000; }
+@media (prefers-reduced-motion: reduce) {
+  .batel-intro { transition: none; }
+}
+
+.batel-intro .batel-intro-resume {
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+}
+.batel-intro .batel-intro-skip { z-index: 1; }
+
+.batel-intro.is-fading { transition: none; }
+.batel-intro.is-closing { opacity: 0 !important; }
