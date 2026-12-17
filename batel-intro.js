@@ -11,9 +11,15 @@
   intro.className = 'batel-intro';
   intro.innerHTML = `
     <video playsinline preload="auto" aria-label="לוגו בתאל גרין"></video>
+    <button type="button" class="batel-intro-sound" hidden aria-label="הפעלת סאונד" title="הפעלת סאונד">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12"/>
+      </svg>
+    </button>
     <button type="button" class="batel-intro-skip">דילוג</button>
   `;
   const video = intro.querySelector('video');
+  const sound = intro.querySelector('.batel-intro-sound');
   const skip = intro.querySelector('.batel-intro-skip');
 
   let finished = false;
@@ -63,10 +69,23 @@
       return video.play();
     }).then(() => {
       if (finished) return;
+      sound.hidden = !video.muted;
       watchForLogo();
     }).catch(finish);
   }
 
+  sound.addEventListener('click', () => {
+    video.muted = false;
+    video.play().then(() => {
+      if (finished) return;
+      if (document.activeElement === sound) skip.focus({ preventScroll: true });
+      sound.hidden = true;
+    }).catch(() => {
+      if (finished) return;
+      video.muted = true;
+      video.play().catch(finish);
+    });
+  });
   skip.addEventListener('click', finish);
   video.addEventListener('ended', finish);
   video.addEventListener('error', finish);

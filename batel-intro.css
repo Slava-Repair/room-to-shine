@@ -36,3 +36,13 @@
 
 .batel-intro.is-fading { transition: none; }
 .batel-intro.is-closing { opacity: 0 !important; }
+
+.batel-intro .batel-intro-sound:not([hidden]) {
+  inset-inline-start: max(18px, env(safe-area-inset-right));
+  inset-inline-end: auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
