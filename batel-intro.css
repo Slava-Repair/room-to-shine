@@ -32,15 +32,6 @@
   .batel-intro { transition: none; }
 }
 
-.batel-intro .batel-intro-resume {
-  inset: 0;
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  font-size: clamp(26px, 5vw, 42px);
-  font-weight: 700;
-}
 .batel-intro .batel-intro-skip { z-index: 1; }
 
 .batel-intro.is-fading { transition: none; }

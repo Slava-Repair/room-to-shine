@@ -7,24 +7,13 @@
     delete frame.dataset.holdIntro;
     frame.contentWindow.dispatchEvent(new Event('batel-intro-complete'));
   };
-  const sessionKey = 'batel-logo-audio-seen';
-  let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem(sessionKey) === '1'; } catch {}
-  const replay = new URLSearchParams(location.search).get('intro') === '1';
-  if (alreadySeen && !replay) {
-    openShow();
-    return;
-  }
-
   const intro = document.createElement('div');
   intro.className = 'batel-intro';
   intro.innerHTML = `
     <video playsinline preload="auto" aria-label="לוגו בתאל גרין"></video>
-    <button type="button" class="batel-intro-resume" hidden>נגיעה להפעלה</button>
     <button type="button" class="batel-intro-skip">דילוג</button>
   `;
   const video = intro.querySelector('video');
-  const resume = intro.querySelector('.batel-intro-resume');
   const skip = intro.querySelector('.batel-intro-skip');
 
   let finished = false;
@@ -40,7 +29,6 @@
     clearTimeout(watchdog);
     cancelAnimationFrame(frameCheck);
     video.pause();
-    try { sessionStorage.setItem(sessionKey, '1'); } catch {}
     const hadFocus = intro.contains(document.activeElement);
     intro.inert = true;
     openShow();
@@ -67,19 +55,18 @@
   }
 
   function startPlayback() {
-    video.play().then(() => {
+    watchdog = setTimeout(finish, 38000);
+    video.play().catch(error => {
       if (finished) return;
-      resume.hidden = true;
-      watchdog = setTimeout(finish, 38000);
+      if (error.name !== 'NotAllowedError') throw error;
+      video.muted = true;
+      return video.play();
+    }).then(() => {
+      if (finished) return;
       watchForLogo();
-    }).catch(error => {
-      if (finished) return;
-      if (error.name === 'NotAllowedError') resume.hidden = false;
-      else finish();
-    });
+    }).catch(finish);
   }
 
-  resume.addEventListener('click', startPlayback);
   skip.addEventListener('click', finish);
   video.addEventListener('ended', finish);
   video.addEventListener('error', finish);
