@@ -23,7 +23,7 @@
   const skip = intro.querySelector('.batel-intro-skip');
 
   let finished = false;
-  const fadeAt = 23.96;
+  const fadeAt = 14.6;
   const fadeSeconds = 4;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let fading = false;
@@ -89,7 +89,7 @@
   skip.addEventListener('click', finish);
   video.addEventListener('ended', finish);
   video.addEventListener('error', finish);
-  video.src = './batel-fade-intro.mp4';
+  video.src = './batel-logo-2-intro.mp4';
   document.body.append(intro);
   intro.classList.add('is-playing');
   startPlayback();
