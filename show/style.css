@@ -294,3 +294,6 @@ h1 { font-size: clamp(48px,6vw,100px); line-height: 1.02; margin: .38em 0 .25em;
 @media (prefers-reduced-motion: reduce) {
   .runway-message { opacity: .4; }
 }
+
+.announcement { container-type: inline-size; }
+.announcement .event-date { font-size: min(1em, 7.45cqi); }
